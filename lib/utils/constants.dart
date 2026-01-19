@@ -38,7 +38,7 @@ class AppConstants {
   /// Get the appropriate banner ad unit ID based on platform and debug mode
   static String get bannerAdUnitId {
     // Use test ads in debug mode
-    const bool useTestAds = true; // Change to false for production
+    const bool useTestAds = false; // Production mode
 
     if (Platform.isAndroid) {
       return useTestAds ? testBannerAdUnitIdAndroid : bannerAdUnitIdAndroid;
@@ -50,7 +50,7 @@ class AppConstants {
 
   /// Get the appropriate interstitial ad unit ID based on platform
   static String get interstitialAdUnitId {
-    const bool useTestAds = true; // Change to false for production
+    const bool useTestAds = false; // Production mode
 
     if (Platform.isAndroid) {
       return useTestAds ? testInterstitialAdUnitIdAndroid : interstitialAdUnitIdAndroid;
@@ -61,13 +61,12 @@ class AppConstants {
   }
 
   // ==================== IN-APP PURCHASE ====================
-  static const String proProductId = 'unitmaster_pro';
-  static const String removeAdsProductId = 'unitmaster_remove_ads';
+  // Product ID must match exactly with App Store Connect
+  static const String removeAdsProductId = 'com.mohammedabdullah.unitMaster.removeads';
   static const double proPrice = 2.99; // USD
 
   // All product IDs for querying
   static const Set<String> productIds = {
-    proProductId,
     removeAdsProductId,
   };
 

@@ -4,6 +4,12 @@ import 'package:provider/provider.dart';
 import '../providers/settings_provider.dart';
 import '../services/ad_service.dart';
 
+// ============================================================
+// TEMPORARY: Ads disabled for screenshots - set to false to re-enable
+// ============================================================
+const bool _adsDisabledForScreenshots = true;
+// ============================================================
+
 /// Widget for displaying banner ads
 class BannerAdWidget extends StatefulWidget {
   const BannerAdWidget({super.key});
@@ -50,6 +56,11 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
 
   @override
   Widget build(BuildContext context) {
+    // Don't show ads when disabled for screenshots
+    if (_adsDisabledForScreenshots) {
+      return const SizedBox.shrink();
+    }
+
     final settings = context.watch<SettingsProvider>();
 
     // Don't show ads for pro users
@@ -95,6 +106,11 @@ class SimpleBannerAdWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Don't show ads when disabled for screenshots
+    if (_adsDisabledForScreenshots) {
+      return const SizedBox.shrink();
+    }
+
     final settings = context.watch<SettingsProvider>();
     final adService = AdService();
 

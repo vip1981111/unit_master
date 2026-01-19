@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:app_tracking_transparency/app_tracking_transparency.dart';
 import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import '../utils/constants.dart';
@@ -9,6 +10,12 @@ class AdService {
   static final AdService _instance = AdService._internal();
   factory AdService() => _instance;
   AdService._internal();
+
+  // ============================================================
+  // TEMPORARY: Ads disabled for screenshots - set to false to re-enable
+  // ============================================================
+  static const bool _adsDisabled = true;
+  // ============================================================
 
   // Ad instances
   BannerAd? _bannerAd;
@@ -29,11 +36,40 @@ class AdService {
   bool get isInterstitialLoaded => _isInterstitialLoaded;
   BannerAd? get bannerAd => _bannerAd;
 
+  /// Request App Tracking Transparency permission (iOS only)
+  Future<void> requestTrackingAuthorization() async {
+    if (!Platform.isIOS) return;
+
+    try {
+      // Check current status first
+      final status = await AppTrackingTransparency.trackingAuthorizationStatus;
+      debugPrint('AdService: Current ATT status: $status');
+
+      // Only request if not determined yet
+      if (status == TrackingStatus.notDetermined) {
+        // Wait a bit for the app to be ready (required by Apple)
+        await Future.delayed(const Duration(milliseconds: 500));
+
+        final newStatus = await AppTrackingTransparency.requestTrackingAuthorization();
+        debugPrint('AdService: ATT request result: $newStatus');
+      }
+    } catch (e) {
+      debugPrint('AdService: ATT request error: $e');
+    }
+  }
+
   /// Initialize the ad service
   Future<void> initialize({bool Function()? isProUser}) async {
     if (_isInitialized) return;
 
     _isProUser = isProUser;
+
+    // Skip if ads are disabled (for screenshots)
+    if (_adsDisabled) {
+      debugPrint('AdService: Ads disabled for screenshots');
+      _isInitialized = true;
+      return;
+    }
 
     // Skip initialization on web platform
     if (kIsWeb) {
@@ -50,6 +86,9 @@ class AdService {
     }
 
     try {
+      // Request ATT permission on iOS before initializing ads
+      await requestTrackingAuthorization();
+
       // Initialize Mobile Ads SDK
       final initStatus = await MobileAds.instance.initialize();
 
@@ -73,26 +112,19 @@ class AdService {
 
   /// Get banner ad unit ID based on platform
   String get _bannerAdUnitId {
-    if (Platform.isAndroid) {
-      return AppConstants.testBannerAdUnitIdAndroid;
-    } else if (Platform.isIOS) {
-      return AppConstants.testBannerAdUnitIdIOS;
-    }
-    return '';
+    return AppConstants.bannerAdUnitId;
   }
 
   /// Get interstitial ad unit ID based on platform
   String get _interstitialAdUnitId {
-    if (Platform.isAndroid) {
-      return AppConstants.testInterstitialAdUnitIdAndroid;
-    } else if (Platform.isIOS) {
-      return AppConstants.testInterstitialAdUnitIdIOS;
-    }
-    return '';
+    return AppConstants.interstitialAdUnitId;
   }
 
   /// Load banner ad
   Future<void> loadBannerAd() async {
+    // Skip if ads disabled
+    if (_adsDisabled) return;
+
     // Skip on web platform
     if (kIsWeb) return;
 
@@ -144,6 +176,9 @@ class AdService {
 
   /// Load interstitial ad
   Future<void> loadInterstitialAd() async {
+    // Skip if ads disabled
+    if (_adsDisabled) return;
+
     // Skip on web platform
     if (kIsWeb) return;
 

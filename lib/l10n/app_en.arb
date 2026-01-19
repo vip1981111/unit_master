@@ -98,12 +98,19 @@
   "petabyte": "Petabyte",
   "purchaseSuccess": "Purchase successful! Ads removed.",
   "restoreSuccess": "Purchases restored successfully!",
-  "price": "Price",
+  "price": "$2.99",
   "cancel": "Cancel",
   "buy": "Buy",
   "restoringPurchases": "Restoring purchases...",
   "shareMessage": "Check out AllMeasure - the best unit converter app!",
   "purchaseFailed": "Purchase failed. Please try again.",
   "noProductsFound": "No products available.",
-  "storeNotAvailable": "Store not available."
+  "storeNotAvailable": "Store not available.",
+  "unlockAdFreeExperience": "Unlock ad-free experience",
+  "featureNoAds": "No more annoying ads",
+  "featureFasterExperience": "Faster & smoother experience",
+  "featureSupportDeveloper": "Support the developer",
+  "featureLifetimeAccess": "Lifetime access",
+  "oneTimePurchase": "One-time purchase",
+  "purchaseNow": "Purchase Now"
 }

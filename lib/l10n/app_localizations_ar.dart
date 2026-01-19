@@ -294,7 +294,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get restoreSuccess => 'تمت استعادة المشتريات بنجاح!';
 
   @override
-  String get price => 'السعر';
+  String get price => '\$2.99';
 
   @override
   String get cancel => 'إلغاء';
@@ -317,4 +317,25 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get storeNotAvailable => 'المتجر غير متاح.';
+
+  @override
+  String get unlockAdFreeExperience => 'استمتع بتجربة بدون إعلانات';
+
+  @override
+  String get featureNoAds => 'لا مزيد من الإعلانات المزعجة';
+
+  @override
+  String get featureFasterExperience => 'تجربة أسرع وأكثر سلاسة';
+
+  @override
+  String get featureSupportDeveloper => 'دعم المطور';
+
+  @override
+  String get featureLifetimeAccess => 'وصول مدى الحياة';
+
+  @override
+  String get oneTimePurchase => 'شراء لمرة واحدة';
+
+  @override
+  String get purchaseNow => 'اشتري الآن';
 }

@@ -142,26 +142,30 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
               // Remove Ads
               ListTile(
-                leading: Icon(
-                  Icons.workspace_premium,
-                  color: settings.isAdFree ? Colors.amber : null,
+                leading: const Icon(
+                  Icons.star_rounded,
+                  color: Colors.amber,
+                  size: 28,
                 ),
-                title: Text(l10n.removeAds),
+                title: Text(
+                  l10n.removeAds,
+                  style: const TextStyle(fontWeight: FontWeight.w500),
+                ),
                 subtitle: Text(
                   settings.isAdFree
                       ? l10n.purchaseSuccess
-                      : '${l10n.removeAdsDescription} - ${_purchaseService.proPrice}',
+                      : l10n.unlockAdFreeExperience,
+                  style: TextStyle(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
                 ),
                 trailing: settings.isAdFree
                     ? const Icon(Icons.check_circle, color: Colors.green)
-                    : Text(
-                        _purchaseService.proPrice,
-                        style: TextStyle(
-                          color: Theme.of(context).colorScheme.primary,
-                          fontWeight: FontWeight.bold,
-                        ),
+                    : const Icon(
+                        Icons.chevron_right,
+                        color: Colors.amber,
                       ),
-                onTap: settings.isAdFree ? null : () => _handlePurchase(context),
+                onTap: settings.isAdFree ? null : () => _showPurchaseSheet(context),
               ),
 
               // Restore Purchases
@@ -341,36 +345,201 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 
-  Future<void> _handlePurchase(BuildContext context) async {
+  void _showPurchaseSheet(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
-    // Show confirmation dialog
-    final confirmed = await showDialog<bool>(
+    showModalBottomSheet(
       context: context,
-      builder: (context) => AlertDialog(
-        title: Text(l10n.removeAds),
-        content: Text(
-          '${l10n.removeAdsDescription}\n\n${l10n.price}: ${_purchaseService.proPrice}',
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (context) => Container(
+        decoration: BoxDecoration(
+          color: Theme.of(context).scaffoldBackgroundColor,
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: Text(l10n.cancel),
-          ),
-          ElevatedButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: Text(l10n.buy),
-          ),
-        ],
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            // Handle bar
+            Container(
+              width: 40,
+              height: 4,
+              margin: const EdgeInsets.only(bottom: 24),
+              decoration: BoxDecoration(
+                color: Colors.grey.withOpacity(0.3),
+                borderRadius: BorderRadius.circular(2),
+              ),
+            ),
+
+            // Golden icon
+            Container(
+              width: 80,
+              height: 80,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [
+                    Colors.amber.shade300,
+                    Colors.amber.shade600,
+                    Colors.orange.shade700,
+                  ],
+                ),
+                shape: BoxShape.circle,
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.amber.withOpacity(0.4),
+                    blurRadius: 20,
+                    spreadRadius: 2,
+                  ),
+                ],
+              ),
+              child: const Icon(
+                Icons.star_rounded,
+                size: 48,
+                color: Colors.white,
+              ),
+            ),
+
+            const SizedBox(height: 20),
+
+            // Title
+            Text(
+              l10n.removeAds,
+              style: const TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+
+            const SizedBox(height: 24),
+
+            // Features list
+            _FeatureItem(
+              icon: Icons.block,
+              text: l10n.featureNoAds,
+              isDark: isDark,
+            ),
+            _FeatureItem(
+              icon: Icons.flash_on,
+              text: l10n.featureFasterExperience,
+              isDark: isDark,
+            ),
+            _FeatureItem(
+              icon: Icons.favorite,
+              text: l10n.featureSupportDeveloper,
+              isDark: isDark,
+            ),
+            _FeatureItem(
+              icon: Icons.all_inclusive,
+              text: l10n.featureLifetimeAccess,
+              isDark: isDark,
+            ),
+
+            const SizedBox(height: 24),
+
+            // Price
+            ShaderMask(
+              shaderCallback: (bounds) => LinearGradient(
+                colors: [
+                  Colors.amber.shade400,
+                  Colors.orange.shade600,
+                ],
+              ).createShader(bounds),
+              child: Text(
+                _purchaseService.proPrice,
+                style: const TextStyle(
+                  fontSize: 36,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                ),
+              ),
+            ),
+
+            Text(
+              l10n.oneTimePurchase,
+              style: TextStyle(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
+            ),
+
+            const SizedBox(height: 24),
+
+            // Purchase button with gradient
+            Container(
+              width: double.infinity,
+              height: 56,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [
+                    Colors.amber.shade400,
+                    Colors.amber.shade600,
+                    Colors.orange.shade700,
+                  ],
+                ),
+                borderRadius: BorderRadius.circular(16),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.amber.withOpacity(0.4),
+                    blurRadius: 12,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
+              ),
+              child: ElevatedButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                  _handlePurchase();
+                },
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.transparent,
+                  shadowColor: Colors.transparent,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                ),
+                child: Text(
+                  l10n.purchaseNow,
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                  ),
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 12),
+
+            // Cancel button
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: Text(
+                l10n.cancel,
+                style: TextStyle(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  fontSize: 16,
+                ),
+              ),
+            ),
+
+            // Safe area padding for bottom
+            SizedBox(height: MediaQuery.of(context).padding.bottom),
+          ],
+        ),
       ),
     );
+  }
 
-    if (confirmed == true) {
-      setState(() {
-        _isLoading = true;
-      });
-      await _purchaseService.purchasePro();
-    }
+  Future<void> _handlePurchase() async {
+    setState(() {
+      _isLoading = true;
+    });
+    await _purchaseService.purchaseRemoveAds();
   }
 
   Future<void> _handleRestore(BuildContext context) async {
@@ -445,6 +614,54 @@ class _SectionHeader extends StatelessWidget {
               color: Theme.of(context).colorScheme.primary,
               fontWeight: FontWeight.bold,
             ),
+      ),
+    );
+  }
+}
+
+class _FeatureItem extends StatelessWidget {
+  final IconData icon;
+  final String text;
+  final bool isDark;
+
+  const _FeatureItem({
+    required this.icon,
+    required this.text,
+    required this.isDark,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      child: Row(
+        children: [
+          Container(
+            width: 36,
+            height: 36,
+            decoration: BoxDecoration(
+              color: Colors.amber.withOpacity(isDark ? 0.2 : 0.1),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Icon(
+              icon,
+              color: Colors.amber.shade700,
+              size: 20,
+            ),
+          ),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Text(
+              text,
+              style: const TextStyle(fontSize: 16),
+            ),
+          ),
+          Icon(
+            Icons.check_circle,
+            color: Colors.green.shade600,
+            size: 20,
+          ),
+        ],
       ),
     );
   }

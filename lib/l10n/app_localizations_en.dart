@@ -294,7 +294,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get restoreSuccess => 'Purchases restored successfully!';
 
   @override
-  String get price => 'Price';
+  String get price => '\$2.99';
 
   @override
   String get cancel => 'Cancel';
@@ -317,4 +317,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get storeNotAvailable => 'Store not available.';
+
+  @override
+  String get unlockAdFreeExperience => 'Unlock ad-free experience';
+
+  @override
+  String get featureNoAds => 'No more annoying ads';
+
+  @override
+  String get featureFasterExperience => 'Faster & smoother experience';
+
+  @override
+  String get featureSupportDeveloper => 'Support the developer';
+
+  @override
+  String get featureLifetimeAccess => 'Lifetime access';
+
+  @override
+  String get oneTimePurchase => 'One-time purchase';
+
+  @override
+  String get purchaseNow => 'Purchase Now';
 }

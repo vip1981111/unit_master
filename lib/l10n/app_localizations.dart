@@ -671,7 +671,7 @@ abstract class AppLocalizations {
   /// No description provided for @price.
   ///
   /// In en, this message translates to:
-  /// **'Price'**
+  /// **'\$2.99'**
   String get price;
 
   /// No description provided for @cancel.
@@ -715,6 +715,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Store not available.'**
   String get storeNotAvailable;
+
+  /// No description provided for @unlockAdFreeExperience.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock ad-free experience'**
+  String get unlockAdFreeExperience;
+
+  /// No description provided for @featureNoAds.
+  ///
+  /// In en, this message translates to:
+  /// **'No more annoying ads'**
+  String get featureNoAds;
+
+  /// No description provided for @featureFasterExperience.
+  ///
+  /// In en, this message translates to:
+  /// **'Faster & smoother experience'**
+  String get featureFasterExperience;
+
+  /// No description provided for @featureSupportDeveloper.
+  ///
+  /// In en, this message translates to:
+  /// **'Support the developer'**
+  String get featureSupportDeveloper;
+
+  /// No description provided for @featureLifetimeAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifetime access'**
+  String get featureLifetimeAccess;
+
+  /// No description provided for @oneTimePurchase.
+  ///
+  /// In en, this message translates to:
+  /// **'One-time purchase'**
+  String get oneTimePurchase;
+
+  /// No description provided for @purchaseNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase Now'**
+  String get purchaseNow;
 }
 
 class _AppLocalizationsDelegate

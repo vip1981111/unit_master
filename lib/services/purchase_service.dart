@@ -42,18 +42,18 @@ class PurchaseService {
   bool get isPro => _isPro;
   List<ProductDetails> get products => _products;
 
-  /// Get pro product details
-  ProductDetails? get proProduct {
+  /// Get remove ads product details
+  ProductDetails? get removeAdsProduct {
     try {
-      return _products.firstWhere((p) => p.id == AppConstants.proProductId);
+      return _products.firstWhere((p) => p.id == AppConstants.removeAdsProductId);
     } catch (e) {
       return null;
     }
   }
 
-  /// Get pro price string
+  /// Get price string
   String get proPrice {
-    return proProduct?.price ?? '\$${AppConstants.proPrice}';
+    return removeAdsProduct?.price ?? '\$${AppConstants.proPrice}';
   }
 
   /// Initialize the purchase service
@@ -152,8 +152,7 @@ class PurchaseService {
 
   /// Handle successful purchase
   Future<void> _handleSuccessfulPurchase(PurchaseDetails purchaseDetails) async {
-    if (purchaseDetails.productID == AppConstants.proProductId ||
-        purchaseDetails.productID == AppConstants.removeAdsProductId) {
+    if (purchaseDetails.productID == AppConstants.removeAdsProductId) {
       await _setProStatus(true);
 
       final status = purchaseDetails.status == PurchaseStatus.restored
@@ -164,17 +163,17 @@ class PurchaseService {
     }
   }
 
-  /// Purchase pro version
-  Future<bool> purchasePro() async {
+  /// Purchase remove ads
+  Future<bool> purchaseRemoveAds() async {
     if (!_isAvailable) {
       debugPrint('PurchaseService: Store not available');
       onPurchaseUpdate?.call(AppPurchaseResult.error, 'Store not available');
       return false;
     }
 
-    final product = proProduct;
+    final product = removeAdsProduct;
     if (product == null) {
-      debugPrint('PurchaseService: Pro product not found');
+      debugPrint('PurchaseService: Remove ads product not found');
       onPurchaseUpdate?.call(AppPurchaseResult.error, 'Product not found');
       return false;
     }

@@ -95,12 +95,19 @@
   "petabyte": "بيتابايت",
   "purchaseSuccess": "تم الشراء بنجاح! تمت إزالة الإعلانات.",
   "restoreSuccess": "تمت استعادة المشتريات بنجاح!",
-  "price": "السعر",
+  "price": "$2.99",
   "cancel": "إلغاء",
   "buy": "شراء",
   "restoringPurchases": "جاري استعادة المشتريات...",
   "shareMessage": "جرب تطبيق كل القياسات - أفضل تطبيق لتحويل الوحدات!",
   "purchaseFailed": "فشل الشراء. حاول مرة أخرى.",
   "noProductsFound": "لا توجد منتجات متاحة.",
-  "storeNotAvailable": "المتجر غير متاح."
+  "storeNotAvailable": "المتجر غير متاح.",
+  "unlockAdFreeExperience": "استمتع بتجربة بدون إعلانات",
+  "featureNoAds": "لا مزيد من الإعلانات المزعجة",
+  "featureFasterExperience": "تجربة أسرع وأكثر سلاسة",
+  "featureSupportDeveloper": "دعم المطور",
+  "featureLifetimeAccess": "وصول مدى الحياة",
+  "oneTimePurchase": "شراء لمرة واحدة",
+  "purchaseNow": "اشتري الآن"
 }
