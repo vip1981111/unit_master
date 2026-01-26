@@ -180,11 +180,66 @@ Mohammed Abdullah
 
 ### مشكلة "Copy failed" في Xcode
 
-راجع الملف: [xcode-copy-failed-fix.md](./troubleshooting/xcode-copy-failed-fix.md)
+**المشكلة:** عند محاولة رفع التطبيق إلى App Store Connect من Xcode، تظهر رسالة "Copy failed" وتفشل عملية التوزيع.
 
-**ملخص الحل:**
+**رسالة الخطأ:**
+```
+error: exportArchive Copy failed
+```
+
+**السبب الجذري:**
+
+بعد تحليل سجلات التوزيع (`IDEDistributionPipeline.log`)، وجد الخطأ التالي:
+
+```
+rsync error: syntax or usage error (code 1) at main.c(1802) [server=3.4.1]
+rsync(97114): error: unexpected end of file
+Step "IDEDistributionCreateIPAStep" failed with error "Copy failed"
+```
+
+**تفاصيل المشكلة:**
+
+كان هناك إصداران من `rsync` مثبتان على الجهاز:
+
+| المسار | الإصدار | المصدر |
+|--------|---------|--------|
+| `/opt/homebrew/bin/rsync` | 3.4.1 | Homebrew |
+| `/usr/bin/rsync` | مدمج | macOS |
+
+Xcode كان يستخدم إصدار Homebrew (3.4.1) الذي به مشاكل توافق مع Xcode أثناء عملية إنشاء ملف IPA ونسخ ملفات Swift Support.
+
+**الحل:**
+
 ```bash
 brew uninstall rsync
 ```
 
-**السبب:** تعارض بين إصدار rsync من Homebrew (3.4.1) وإصدار النظام المدمج.
+هذا يجعل Xcode يستخدم الإصدار المدمج مع النظام (`/usr/bin/rsync`) الذي يعمل بشكل صحيح.
+
+**التحقق من الإصدار المستخدم:**
+```bash
+which rsync
+# يجب أن يظهر: /usr/bin/rsync
+```
+
+**إصلاح إضافي:**
+
+أثناء الفحص، تم تصحيح خطأ في ملف `project.pbxproj`:
+
+| الإعداد | القيمة الخاطئة | القيمة الصحيحة |
+|---------|---------------|----------------|
+| `ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS` | `AppIcon` | `YES` |
+
+**كيفية الوصول إلى سجلات التوزيع:**
+
+```bash
+# السجلات تُحفظ في مجلد مؤقت بهذا النمط:
+/var/folders/.../Runner_YYYY-MM-DD_HH-MM-SS.xcdistributionlogs/
+
+# الملفات المهمة:
+# - IDEDistribution.standard.log
+# - IDEDistributionPipeline.log
+# - IDEDistribution.verbose.log
+```
+
+**النتيجة:** ✅ تم رفع التطبيق بنجاح بعد تطبيق الحل.
