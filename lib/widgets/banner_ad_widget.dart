@@ -5,9 +5,9 @@ import '../providers/settings_provider.dart';
 import '../services/ad_service.dart';
 
 // ============================================================
-// TEMPORARY: Ads disabled for screenshots - set to false to re-enable
+// Set to true ONLY for screenshots, then set back to false
 // ============================================================
-const bool _adsDisabledForScreenshots = true;
+const bool _adsDisabledForScreenshots = false;
 // ============================================================
 
 /// Widget for displaying banner ads

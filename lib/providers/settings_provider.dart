@@ -33,8 +33,10 @@ class SettingsProvider extends ChangeNotifier {
       final prefs = await SharedPreferences.getInstance();
 
       // Theme mode
-      final themeModeIndex = prefs.getInt(AppConstants.keyThemeMode) ?? ThemeMode.system.index;
-      _themeMode = ThemeMode.values[themeModeIndex.clamp(0, ThemeMode.values.length - 1)];
+      final themeModeIndex =
+          prefs.getInt(AppConstants.keyThemeMode) ?? ThemeMode.system.index;
+      _themeMode = ThemeMode
+          .values[themeModeIndex.clamp(0, ThemeMode.values.length - 1)];
 
       // Language
       _language = prefs.getString(AppConstants.keyLanguage) ?? 'en';
@@ -43,7 +45,10 @@ class SettingsProvider extends ChangeNotifier {
       _isAdFree = prefs.getBool(AppConstants.keyAdFree) ?? false;
 
       // Decimal places (2-6)
-      _decimalPlaces = (prefs.getInt(AppConstants.keyDecimalPlaces) ?? 4).clamp(2, 6);
+      _decimalPlaces = (prefs.getInt(AppConstants.keyDecimalPlaces) ?? 4).clamp(
+        2,
+        6,
+      );
 
       // Haptic feedback
       _hapticFeedback = prefs.getBool(AppConstants.keyHapticFeedback) ?? true;
@@ -52,7 +57,8 @@ class SettingsProvider extends ChangeNotifier {
       _soundEffects = prefs.getBool(AppConstants.keySoundEffects) ?? false;
 
       // Last used category
-      _lastUsedCategory = prefs.getString(AppConstants.keyLastCategory) ?? 'length';
+      _lastUsedCategory =
+          prefs.getString(AppConstants.keyLastCategory) ?? 'length';
 
       notifyListeners();
     } catch (e) {
@@ -193,7 +199,9 @@ class SettingsProvider extends ChangeNotifier {
 
   /// Toggle dark mode (convenience method)
   Future<void> toggleDarkMode() async {
-    await setThemeMode(_themeMode == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark);
+    await setThemeMode(
+      _themeMode == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark,
+    );
   }
 
   /// Toggle language between English and Arabic

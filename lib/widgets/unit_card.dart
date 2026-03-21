@@ -6,8 +6,6 @@ class UnitCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // TODO: Implement unit card widget
-    return const Card(
-      child: Text('Unit Card'),
-    );
+    return const Card(child: Text('Unit Card'));
   }
 }

@@ -18,10 +18,7 @@ class ConversionService {
   }
 
   /// Get the conversion formula string
-  String getFormula({
-    required Unit fromUnit,
-    required Unit toUnit,
-  }) {
+  String getFormula({required Unit fromUnit, required Unit toUnit}) {
     return Unit.getFormula(fromUnit, toUnit);
   }
 
@@ -45,16 +42,9 @@ class ConversionService {
     required Unit toUnit,
     int decimalPlaces = 4,
   }) {
-    final result = convert(
-      value: value,
-      fromUnit: fromUnit,
-      toUnit: toUnit,
-    );
+    final result = convert(value: value, fromUnit: fromUnit, toUnit: toUnit);
 
-    final formula = getFormula(
-      fromUnit: fromUnit,
-      toUnit: toUnit,
-    );
+    final formula = getFormula(fromUnit: fromUnit, toUnit: toUnit);
 
     return ConversionResult(
       inputValue: value,
@@ -114,8 +104,14 @@ class ConversionResult {
 
   /// Get full conversion string (e.g., "100 m = 0.1 km")
   String getFullConversionString(int decimalPlaces) {
-    final formattedInput = ConversionService().formatResult(inputValue, decimalPlaces);
-    final formattedOutput = ConversionService().formatResult(outputValue, decimalPlaces);
+    final formattedInput = ConversionService().formatResult(
+      inputValue,
+      decimalPlaces,
+    );
+    final formattedOutput = ConversionService().formatResult(
+      outputValue,
+      decimalPlaces,
+    );
     return '$formattedInput ${fromUnit.symbol} = $formattedOutput ${toUnit.symbol}';
   }
 }

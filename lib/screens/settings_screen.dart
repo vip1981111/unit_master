@@ -88,10 +88,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   void _showErrorMessage(String message) {
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(message),
-        backgroundColor: Colors.red,
-      ),
+      SnackBar(content: Text(message), backgroundColor: Colors.red),
     );
   }
 
@@ -101,9 +98,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final settings = context.watch<SettingsProvider>();
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.settings),
-      ),
+      appBar: AppBar(title: Text(l10n.settings)),
       body: Stack(
         children: [
           ListView(
@@ -115,7 +110,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ListTile(
                 leading: const Icon(Icons.language),
                 title: Text(l10n.language),
-                subtitle: Text(settings.language == 'en' ? l10n.english : l10n.arabic),
+                subtitle: Text(
+                  settings.language == 'en' ? l10n.english : l10n.arabic,
+                ),
                 onTap: () => _showLanguageDialog(context, settings, l10n),
               ),
 
@@ -161,11 +158,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
                 trailing: settings.isAdFree
                     ? const Icon(Icons.check_circle, color: Colors.green)
-                    : const Icon(
-                        Icons.chevron_right,
-                        color: Colors.amber,
-                      ),
-                onTap: settings.isAdFree ? null : () => _showPurchaseSheet(context),
+                    : const Icon(Icons.chevron_right, color: Colors.amber),
+                onTap: settings.isAdFree
+                    ? null
+                    : () => _showPurchaseSheet(context),
               ),
 
               // Restore Purchases
@@ -206,7 +202,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ListTile(
                 leading: const Icon(Icons.info_outline),
                 title: Text(l10n.version),
-                subtitle: Text('${AppConstants.appVersion} (${AppConstants.appBuildNumber})'),
+                subtitle: Text(
+                  '${AppConstants.appVersion} (${AppConstants.appBuildNumber})',
+                ),
               ),
 
               const SizedBox(height: 32),
@@ -216,9 +214,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           if (_isLoading)
             Container(
               color: Colors.black54,
-              child: const Center(
-                child: CircularProgressIndicator(),
-              ),
+              child: const Center(child: CircularProgressIndicator()),
             ),
         ],
       ),
@@ -408,10 +404,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             // Title
             Text(
               l10n.removeAds,
-              style: const TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-              ),
+              style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
             ),
 
             const SizedBox(height: 24),
@@ -443,10 +436,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             // Price
             ShaderMask(
               shaderCallback: (bounds) => LinearGradient(
-                colors: [
-                  Colors.amber.shade400,
-                  Colors.orange.shade600,
-                ],
+                colors: [Colors.amber.shade400, Colors.orange.shade600],
               ).createShader(bounds),
               child: Text(
                 _purchaseService.proPrice,
@@ -527,12 +517,72 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
             ),
 
+            const SizedBox(height: 8),
+
+            // Divider with "or"
+            Row(
+              children: [
+                const Expanded(child: Divider()),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  child: Text(
+                    'OR',
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      fontSize: 12,
+                    ),
+                  ),
+                ),
+                const Expanded(child: Divider()),
+              ],
+            ),
+
+            const SizedBox(height: 8),
+
+            // Watch ad to remove ads temporarily
+            OutlinedButton.icon(
+              onPressed: () => _handleWatchAd(context),
+              icon: const Icon(Icons.play_circle_outline, size: 20),
+              label: Text(l10n.watchAdToRemoveAds),
+              style: OutlinedButton.styleFrom(
+                minimumSize: const Size(double.infinity, 48),
+                side: BorderSide(color: Theme.of(context).colorScheme.outline),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+            ),
+
             // Safe area padding for bottom
             SizedBox(height: MediaQuery.of(context).padding.bottom),
           ],
         ),
       ),
     );
+  }
+
+  Future<void> _handleWatchAd(BuildContext sheetContext) async {
+    Navigator.pop(sheetContext);
+    final l10n = AppLocalizations.of(context)!;
+
+    final rewarded = await _adService.showRewardedAd();
+    if (!mounted) return;
+
+    if (rewarded) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(l10n.adsTemporarilyHidden),
+          backgroundColor: Colors.green,
+        ),
+      );
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(l10n.adNotReady),
+          backgroundColor: Colors.orange,
+        ),
+      );
+    }
   }
 
   Future<void> _handlePurchase() async {
@@ -549,9 +599,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
       _isLoading = true;
     });
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(l10n.restoringPurchases)),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(l10n.restoringPurchases)));
 
     await _purchaseService.restorePurchases();
 
@@ -571,9 +621,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
       await launchUrl(uri, mode: LaunchMode.externalApplication);
     } else {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Could not open store')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('Could not open store')));
       }
     }
   }
@@ -611,9 +661,9 @@ class _SectionHeader extends StatelessWidget {
       child: Text(
         title,
         style: Theme.of(context).textTheme.titleSmall?.copyWith(
-              color: Theme.of(context).colorScheme.primary,
-              fontWeight: FontWeight.bold,
-            ),
+          color: Theme.of(context).colorScheme.primary,
+          fontWeight: FontWeight.bold,
+        ),
       ),
     );
   }
@@ -643,24 +693,11 @@ class _FeatureItem extends StatelessWidget {
               color: Colors.amber.withOpacity(isDark ? 0.2 : 0.1),
               borderRadius: BorderRadius.circular(10),
             ),
-            child: Icon(
-              icon,
-              color: Colors.amber.shade700,
-              size: 20,
-            ),
+            child: Icon(icon, color: Colors.amber.shade700, size: 20),
           ),
           const SizedBox(width: 16),
-          Expanded(
-            child: Text(
-              text,
-              style: const TextStyle(fontSize: 16),
-            ),
-          ),
-          Icon(
-            Icons.check_circle,
-            color: Colors.green.shade600,
-            size: 20,
-          ),
+          Expanded(child: Text(text, style: const TextStyle(fontSize: 16))),
+          Icon(Icons.check_circle, color: Colors.green.shade600, size: 20),
         ],
       ),
     );

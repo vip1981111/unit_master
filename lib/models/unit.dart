@@ -87,7 +87,10 @@ class Unit {
     } else if (factor == factor.roundToDouble()) {
       factorStr = factor.toInt().toString();
     } else {
-      factorStr = factor.toStringAsFixed(6).replaceAll(RegExp(r'0+$'), '').replaceAll(RegExp(r'\.$'), '');
+      factorStr = factor
+          .toStringAsFixed(6)
+          .replaceAll(RegExp(r'0+$'), '')
+          .replaceAll(RegExp(r'\.$'), '');
     }
 
     return '1 ${from.symbol} = $factorStr ${to.symbol}';

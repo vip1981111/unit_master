@@ -757,6 +757,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Purchase Now'**
   String get purchaseNow;
+
+  /// No description provided for @watchAdToRemoveAds.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch ad to remove ads temporarily'**
+  String get watchAdToRemoveAds;
+
+  /// No description provided for @adsTemporarilyHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Ads temporarily hidden. Enjoy!'**
+  String get adsTemporarilyHidden;
+
+  /// No description provided for @adNotReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad not ready. Try again later.'**
+  String get adNotReady;
 }
 
 class _AppLocalizationsDelegate

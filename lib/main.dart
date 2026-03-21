@@ -26,9 +26,7 @@ void main() async {
   // Initialize ad service with pro status check (skip on web)
   final adService = AdService();
   if (!kIsWeb) {
-    await adService.initialize(
-      isProUser: () => settingsProvider.isAdFree,
-    );
+    await adService.initialize(isProUser: () => settingsProvider.isAdFree);
   }
 
   // Link purchase service to settings provider
@@ -71,10 +69,7 @@ class UnitMasterApp extends StatelessWidget {
                   borderRadius: BorderRadius.circular(16),
                 ),
               ),
-              appBarTheme: const AppBarTheme(
-                centerTitle: true,
-                elevation: 0,
-              ),
+              appBarTheme: const AppBarTheme(centerTitle: true, elevation: 0),
             ),
             darkTheme: ThemeData(
               colorScheme: ColorScheme.fromSeed(
@@ -88,10 +83,7 @@ class UnitMasterApp extends StatelessWidget {
                   borderRadius: BorderRadius.circular(16),
                 ),
               ),
-              appBarTheme: const AppBarTheme(
-                centerTitle: true,
-                elevation: 0,
-              ),
+              appBarTheme: const AppBarTheme(centerTitle: true, elevation: 0),
             ),
             themeMode: settings.themeMode,
             localizationsDelegates: const [
@@ -100,10 +92,7 @@ class UnitMasterApp extends StatelessWidget {
               GlobalWidgetsLocalizations.delegate,
               GlobalCupertinoLocalizations.delegate,
             ],
-            supportedLocales: const [
-              Locale('en'),
-              Locale('ar'),
-            ],
+            supportedLocales: const [Locale('en'), Locale('ar')],
             locale: Locale(settings.language),
             home: const HomeScreen(),
           );

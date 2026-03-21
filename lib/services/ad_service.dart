@@ -12,19 +12,21 @@ class AdService {
   AdService._internal();
 
   // ============================================================
-  // TEMPORARY: Ads disabled for screenshots - set to false to re-enable
+  // Set to true ONLY for screenshots, then set back to false
   // ============================================================
-  static const bool _adsDisabled = true;
+  static const bool _adsDisabled = false;
   // ============================================================
 
   // Ad instances
   BannerAd? _bannerAd;
   InterstitialAd? _interstitialAd;
+  RewardedAd? _rewardedAd;
 
   // State
   bool _isInitialized = false;
   bool _isBannerLoaded = false;
   bool _isInterstitialLoaded = false;
+  bool _isRewardedLoaded = false;
   int _conversionCount = 0;
 
   // Pro status callback
@@ -34,6 +36,7 @@ class AdService {
   bool get isInitialized => _isInitialized;
   bool get isBannerLoaded => _isBannerLoaded;
   bool get isInterstitialLoaded => _isInterstitialLoaded;
+  bool get isRewardedLoaded => _isRewardedLoaded;
   BannerAd? get bannerAd => _bannerAd;
 
   /// Request App Tracking Transparency permission (iOS only)
@@ -50,7 +53,8 @@ class AdService {
         // Wait a bit for the app to be ready (required by Apple)
         await Future.delayed(const Duration(milliseconds: 500));
 
-        final newStatus = await AppTrackingTransparency.requestTrackingAuthorization();
+        final newStatus =
+            await AppTrackingTransparency.requestTrackingAuthorization();
         debugPrint('AdService: ATT request result: $newStatus');
       }
     } catch (e) {
@@ -104,6 +108,7 @@ class AdService {
       await Future.delayed(const Duration(milliseconds: 500));
       await loadBannerAd();
       await loadInterstitialAd();
+      await loadRewardedAd();
     } catch (e) {
       debugPrint('AdService: Initialization error: $e');
       _isInitialized = true; // Mark as initialized to prevent retry loops
@@ -204,7 +209,8 @@ class AdService {
             _isInterstitialLoaded = true;
 
             // Set callbacks
-            _interstitialAd!.fullScreenContentCallback = FullScreenContentCallback(
+            _interstitialAd!
+                .fullScreenContentCallback = FullScreenContentCallback(
               onAdDismissedFullScreenContent: (ad) {
                 debugPrint('AdService: Interstitial ad dismissed');
                 ad.dispose();
@@ -214,7 +220,9 @@ class AdService {
                 loadInterstitialAd();
               },
               onAdFailedToShowFullScreenContent: (ad, error) {
-                debugPrint('AdService: Interstitial ad failed to show: ${error.message}');
+                debugPrint(
+                  'AdService: Interstitial ad failed to show: ${error.message}',
+                );
                 ad.dispose();
                 _interstitialAd = null;
                 _isInterstitialLoaded = false;
@@ -224,7 +232,9 @@ class AdService {
             );
           },
           onAdFailedToLoad: (error) {
-            debugPrint('AdService: Interstitial ad failed to load: ${error.message}');
+            debugPrint(
+              'AdService: Interstitial ad failed to load: ${error.message}',
+            );
             _isInterstitialLoaded = false;
           },
         ),
@@ -276,6 +286,84 @@ class AdService {
     }
   }
 
+  /// Get rewarded ad unit ID based on platform
+  String get _rewardedAdUnitId {
+    return AppConstants.rewardedAdUnitId;
+  }
+
+  /// Load rewarded ad
+  Future<void> loadRewardedAd() async {
+    if (_adsDisabled) return;
+    if (kIsWeb) return;
+    if (_isProUser?.call() ?? false) return;
+    if (!_isInitialized) return;
+
+    try {
+      await RewardedAd.load(
+        adUnitId: _rewardedAdUnitId,
+        request: const AdRequest(),
+        rewardedAdLoadCallback: RewardedAdLoadCallback(
+          onAdLoaded: (ad) {
+            debugPrint('AdService: Rewarded ad loaded');
+            _rewardedAd = ad;
+            _isRewardedLoaded = true;
+
+            _rewardedAd!.fullScreenContentCallback = FullScreenContentCallback(
+              onAdDismissedFullScreenContent: (ad) {
+                debugPrint('AdService: Rewarded ad dismissed');
+                ad.dispose();
+                _rewardedAd = null;
+                _isRewardedLoaded = false;
+                loadRewardedAd();
+              },
+              onAdFailedToShowFullScreenContent: (ad, error) {
+                debugPrint(
+                  'AdService: Rewarded ad failed to show: ${error.message}',
+                );
+                ad.dispose();
+                _rewardedAd = null;
+                _isRewardedLoaded = false;
+                loadRewardedAd();
+              },
+            );
+          },
+          onAdFailedToLoad: (error) {
+            debugPrint(
+              'AdService: Rewarded ad failed to load: ${error.message}',
+            );
+            _isRewardedLoaded = false;
+          },
+        ),
+      );
+    } catch (e) {
+      debugPrint('AdService: Error loading rewarded ad: $e');
+    }
+  }
+
+  /// Show rewarded ad and return true if user earned reward
+  Future<bool> showRewardedAd() async {
+    if (_isProUser?.call() ?? false) return false;
+    if (!_isRewardedLoaded || _rewardedAd == null) {
+      loadRewardedAd();
+      return false;
+    }
+
+    bool rewarded = false;
+    try {
+      await _rewardedAd!.show(
+        onUserEarnedReward: (_, reward) {
+          rewarded = true;
+          debugPrint('AdService: User earned reward: ${reward.amount}');
+        },
+      );
+      _rewardedAd = null;
+      _isRewardedLoaded = false;
+    } catch (e) {
+      debugPrint('AdService: Error showing rewarded ad: $e');
+    }
+    return rewarded;
+  }
+
   /// Update pro status (call when purchase status changes)
   void updateProStatus(bool Function() isProUser) {
     _isProUser = isProUser;
@@ -284,6 +372,7 @@ class AdService {
     if (_isProUser?.call() ?? false) {
       disposeBannerAd();
       disposeInterstitialAd();
+      disposeRewardedAd();
     }
   }
 
@@ -301,10 +390,18 @@ class AdService {
     _isInterstitialLoaded = false;
   }
 
+  /// Dispose rewarded ad
+  void disposeRewardedAd() {
+    _rewardedAd?.dispose();
+    _rewardedAd = null;
+    _isRewardedLoaded = false;
+  }
+
   /// Dispose all ads
   void dispose() {
     disposeBannerAd();
     disposeInterstitialAd();
+    disposeRewardedAd();
   }
 
   /// Reset conversion counter

@@ -338,4 +338,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get purchaseNow => 'Purchase Now';
+
+  @override
+  String get watchAdToRemoveAds => 'Watch ad to remove ads temporarily';
+
+  @override
+  String get adsTemporarilyHidden => 'Ads temporarily hidden. Enjoy!';
+
+  @override
+  String get adNotReady => 'Ad not ready. Try again later.';
 }

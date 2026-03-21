@@ -5,13 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../utils/constants.dart';
 
 /// App-specific purchase result enum
-enum AppPurchaseResult {
-  pending,
-  purchased,
-  error,
-  restored,
-  canceled,
-}
+enum AppPurchaseResult { pending, purchased, error, restored, canceled }
 
 /// Service for managing in-app purchases
 class PurchaseService {
@@ -45,7 +39,9 @@ class PurchaseService {
   /// Get remove ads product details
   ProductDetails? get removeAdsProduct {
     try {
-      return _products.firstWhere((p) => p.id == AppConstants.removeAdsProductId);
+      return _products.firstWhere(
+        (p) => p.id == AppConstants.removeAdsProductId,
+      );
     } catch (e) {
       return null;
     }
@@ -101,12 +97,16 @@ class PurchaseService {
       );
 
       if (response.error != null) {
-        debugPrint('PurchaseService: Error loading products: ${response.error}');
+        debugPrint(
+          'PurchaseService: Error loading products: ${response.error}',
+        );
         return;
       }
 
       if (response.notFoundIDs.isNotEmpty) {
-        debugPrint('PurchaseService: Products not found: ${response.notFoundIDs}');
+        debugPrint(
+          'PurchaseService: Products not found: ${response.notFoundIDs}',
+        );
       }
 
       _products = response.productDetails;
@@ -119,7 +119,9 @@ class PurchaseService {
   /// Handle purchase updates
   void _handlePurchaseUpdate(List<PurchaseDetails> purchaseDetailsList) {
     for (final purchaseDetails in purchaseDetailsList) {
-      debugPrint('PurchaseService: Purchase update: ${purchaseDetails.productID} - ${purchaseDetails.status}');
+      debugPrint(
+        'PurchaseService: Purchase update: ${purchaseDetails.productID} - ${purchaseDetails.status}',
+      );
 
       switch (purchaseDetails.status) {
         case PurchaseStatus.pending:
@@ -151,7 +153,9 @@ class PurchaseService {
   }
 
   /// Handle successful purchase
-  Future<void> _handleSuccessfulPurchase(PurchaseDetails purchaseDetails) async {
+  Future<void> _handleSuccessfulPurchase(
+    PurchaseDetails purchaseDetails,
+  ) async {
     if (purchaseDetails.productID == AppConstants.removeAdsProductId) {
       await _setProStatus(true);
 

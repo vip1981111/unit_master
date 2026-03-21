@@ -35,9 +35,7 @@ class ConversionProvider extends ChangeNotifier {
   double? get inputValue => double.tryParse(_inputText);
 
   bool get canConvert =>
-    _fromUnit != null &&
-    _toUnit != null &&
-    inputValue != null;
+      _fromUnit != null && _toUnit != null && inputValue != null;
 
   /// Set the current category and initialize units
   void setCategory(UnitCategory category) {

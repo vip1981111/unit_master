@@ -47,9 +47,7 @@ class HomeScreen extends StatelessWidget {
             onPressed: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(
-                  builder: (context) => const SettingsScreen(),
-                ),
+                MaterialPageRoute(builder: (context) => const SettingsScreen()),
               );
             },
           ),
@@ -77,9 +75,8 @@ class HomeScreen extends StatelessWidget {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => ConverterScreen(
-                            category: category,
-                          ),
+                          builder: (context) =>
+                              ConverterScreen(category: category),
                         ),
                       );
                     },
@@ -129,11 +126,7 @@ class _CategoryCard extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(
-                  category.icon,
-                  size: 48,
-                  color: Colors.white,
-                ),
+                Icon(category.icon, size: 48, color: Colors.white),
                 const SizedBox(height: 12),
                 Text(
                   name,

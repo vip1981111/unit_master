@@ -338,4 +338,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get purchaseNow => 'اشتري الآن';
+
+  @override
+  String get watchAdToRemoveAds => 'شاهد إعلان لإخفاء الإعلانات مؤقتاً';
+
+  @override
+  String get adsTemporarilyHidden => 'تم إخفاء الإعلانات مؤقتاً. استمتع!';
+
+  @override
+  String get adNotReady => 'الإعلان غير جاهز. حاول لاحقاً.';
 }

@@ -298,7 +298,9 @@ class _ConverterScreenState extends State<ConverterScreen> {
                         Expanded(
                           child: Text(
                             _result != null
-                                ? _result!.toStringAsFixed(settings.decimalPlaces)
+                                ? _result!.toStringAsFixed(
+                                    settings.decimalPlaces,
+                                  )
                                 : '—',
                             style: TextStyle(
                               fontSize: 36,
@@ -321,8 +323,8 @@ class _ConverterScreenState extends State<ConverterScreen> {
                       Text(
                         _toUnit.symbol,
                         style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                              color: widget.category.color.withOpacity(0.7),
-                            ),
+                          color: widget.category.color.withOpacity(0.7),
+                        ),
                       ),
                     ],
                   ],
@@ -346,8 +348,8 @@ class _ConverterScreenState extends State<ConverterScreen> {
                       Text(
                         _formula,
                         style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                              fontFamily: 'monospace',
-                            ),
+                          fontFamily: 'monospace',
+                        ),
                         textAlign: TextAlign.center,
                       ),
                     ],
@@ -384,17 +386,12 @@ class _UnitDropdown extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          label,
-          style: Theme.of(context).textTheme.labelLarge,
-        ),
+        Text(label, style: Theme.of(context).textTheme.labelLarge),
         const SizedBox(height: 8),
         DropdownButtonFormField<Unit>(
           value: value,
           decoration: InputDecoration(
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-            ),
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
             filled: true,
             contentPadding: const EdgeInsets.symmetric(
               horizontal: 16,
