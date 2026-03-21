@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 /// Application constants and configuration
@@ -49,7 +50,7 @@ class AppConstants {
   /// Get the appropriate banner ad unit ID based on platform and debug mode
   static String get bannerAdUnitId {
     // Use test ads in debug mode
-    const bool useTestAds = false; // Production mode
+    final bool useTestAds = kDebugMode;
 
     if (Platform.isAndroid) {
       return useTestAds ? testBannerAdUnitIdAndroid : bannerAdUnitIdAndroid;
@@ -61,7 +62,7 @@ class AppConstants {
 
   /// Get the appropriate interstitial ad unit ID based on platform
   static String get interstitialAdUnitId {
-    const bool useTestAds = false; // Production mode
+    final bool useTestAds = kDebugMode;
 
     if (Platform.isAndroid) {
       return useTestAds
@@ -75,7 +76,7 @@ class AppConstants {
 
   /// Get the appropriate rewarded ad unit ID based on platform
   static String get rewardedAdUnitId {
-    const bool useTestAds = false; // Production mode
+    final bool useTestAds = kDebugMode;
 
     if (Platform.isAndroid) {
       return useTestAds
