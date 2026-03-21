@@ -14,26 +14,37 @@ class AppConstants {
 
   // ==================== ADMOB IDS ====================
   // App IDs
-  static const String adMobAppIdAndroid = 'ca-app-pub-2246849300811913~7855880579';
+  static const String adMobAppIdAndroid =
+      'ca-app-pub-2246849300811913~7855880579';
   static const String adMobAppIdIOS = 'ca-app-pub-2246849300811913~5417419495';
 
   // Banner Ad Unit IDs
-  static const String bannerAdUnitIdAndroid = 'ca-app-pub-2246849300811913/3311976817';
-  static const String bannerAdUnitIdIOS = 'ca-app-pub-2246849300811913/4104337827';
+  static const String bannerAdUnitIdAndroid =
+      'ca-app-pub-2246849300811913/3311976817';
+  static const String bannerAdUnitIdIOS =
+      'ca-app-pub-2246849300811913/4104337827';
 
   // Interstitial Ad Unit IDs
-  static const String interstitialAdUnitIdAndroid = 'ca-app-pub-2246849300811913/8988982931';
-  static const String interstitialAdUnitIdIOS = 'ca-app-pub-2246849300811913/3886691880';
+  static const String interstitialAdUnitIdAndroid =
+      'ca-app-pub-2246849300811913/8988982931';
+  static const String interstitialAdUnitIdIOS =
+      'ca-app-pub-2246849300811913/3886691880';
 
-  // Rewarded Ad Unit IDs (for future use)
-  static const String rewardedAdUnitIdAndroid = 'ca-app-pub-2246849300811913/XXXXXXXXXX';
-  static const String rewardedAdUnitIdIOS = 'ca-app-pub-2246849300811913/XXXXXXXXXX';
+  // Rewarded Ad Unit IDs
+  static const String rewardedAdUnitIdAndroid =
+      'ca-app-pub-2246849300811913/6036988057';
+  static const String rewardedAdUnitIdIOS =
+      'ca-app-pub-2246849300811913/5082999039';
 
   // Test Ad Unit IDs (for development)
-  static const String testBannerAdUnitIdAndroid = 'ca-app-pub-3940256099942544/6300978111';
-  static const String testBannerAdUnitIdIOS = 'ca-app-pub-3940256099942544/2934735716';
-  static const String testInterstitialAdUnitIdAndroid = 'ca-app-pub-3940256099942544/1033173712';
-  static const String testInterstitialAdUnitIdIOS = 'ca-app-pub-3940256099942544/4411468910';
+  static const String testBannerAdUnitIdAndroid =
+      'ca-app-pub-3940256099942544/6300978111';
+  static const String testBannerAdUnitIdIOS =
+      'ca-app-pub-3940256099942544/2934735716';
+  static const String testInterstitialAdUnitIdAndroid =
+      'ca-app-pub-3940256099942544/1033173712';
+  static const String testInterstitialAdUnitIdIOS =
+      'ca-app-pub-3940256099942544/4411468910';
 
   /// Get the appropriate banner ad unit ID based on platform and debug mode
   static String get bannerAdUnitId {
@@ -53,22 +64,39 @@ class AppConstants {
     const bool useTestAds = false; // Production mode
 
     if (Platform.isAndroid) {
-      return useTestAds ? testInterstitialAdUnitIdAndroid : interstitialAdUnitIdAndroid;
+      return useTestAds
+          ? testInterstitialAdUnitIdAndroid
+          : interstitialAdUnitIdAndroid;
     } else if (Platform.isIOS) {
       return useTestAds ? testInterstitialAdUnitIdIOS : interstitialAdUnitIdIOS;
     }
     return '';
   }
 
+  /// Get the appropriate rewarded ad unit ID based on platform
+  static String get rewardedAdUnitId {
+    const bool useTestAds = false; // Production mode
+
+    if (Platform.isAndroid) {
+      return useTestAds
+          ? 'ca-app-pub-3940256099942544/5224354917'
+          : rewardedAdUnitIdAndroid;
+    } else if (Platform.isIOS) {
+      return useTestAds
+          ? 'ca-app-pub-3940256099942544/1712485313'
+          : rewardedAdUnitIdIOS;
+    }
+    return '';
+  }
+
   // ==================== IN-APP PURCHASE ====================
   // Product ID must match exactly with App Store Connect
-  static const String removeAdsProductId = 'com.mohammedabdullah.unitMaster.removeads';
+  static const String removeAdsProductId =
+      'com.mohammedabdullah.unitMaster.removeads';
   static const double proPrice = 2.99; // USD
 
   // All product IDs for querying
-  static const Set<String> productIds = {
-    removeAdsProductId,
-  };
+  static const Set<String> productIds = {removeAdsProductId};
 
   // ==================== SHARED PREFERENCES KEYS ====================
   static const String keyThemeMode = 'theme_mode';
@@ -109,14 +137,14 @@ class AppConstants {
   static const Color successColor = Color(0xFF4CAF50);
 
   // Category Colors
-  static const Color lengthColor = Color(0xFF2196F3);    // Blue
-  static const Color weightColor = Color(0xFF4CAF50);    // Green
+  static const Color lengthColor = Color(0xFF2196F3); // Blue
+  static const Color weightColor = Color(0xFF4CAF50); // Green
   static const Color temperatureColor = Color(0xFFFF9800); // Orange
-  static const Color areaColor = Color(0xFF9C27B0);      // Purple
-  static const Color volumeColor = Color(0xFF00BCD4);    // Cyan
-  static const Color speedColor = Color(0xFFF44336);     // Red
-  static const Color timeColor = Color(0xFFE91E63);      // Pink
-  static const Color dataColor = Color(0xFF607D8B);      // Blue Grey
+  static const Color areaColor = Color(0xFF9C27B0); // Purple
+  static const Color volumeColor = Color(0xFF00BCD4); // Cyan
+  static const Color speedColor = Color(0xFFF44336); // Red
+  static const Color timeColor = Color(0xFFE91E63); // Pink
+  static const Color dataColor = Color(0xFF607D8B); // Blue Grey
 
   // Spacing
   static const double paddingSmall = 8.0;
@@ -141,6 +169,7 @@ class AppConstants {
   static const int defaultDecimalPlaces = 4;
 
   // ==================== AD SETTINGS ====================
-  static const int interstitialAdFrequency = 5; // Show interstitial every N conversions
+  static const int interstitialAdFrequency =
+      5; // Show interstitial every N conversions
   static const int bannerAdHeight = 60;
 }
