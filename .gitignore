@@ -49,3 +49,4 @@ app.*.map.json
 *.jks
 key.properties
 android/key.properties
+.claude/

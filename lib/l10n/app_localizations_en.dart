@@ -340,11 +340,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get purchaseNow => 'Purchase Now';
 
   @override
-  String get watchAdToRemoveAds => 'Watch ad to remove ads temporarily';
+  String get watchAdToRemoveAds => 'Watch Ad to Remove Ads';
 
   @override
   String get adsTemporarilyHidden => 'Ads temporarily hidden. Enjoy!';
 
   @override
-  String get adNotReady => 'Ad not ready. Try again later.';
+  String get adNotReady => 'Ad not ready. Please try again later.';
 }

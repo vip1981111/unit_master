@@ -112,5 +112,8 @@
   "featureSupportDeveloper": "Support the developer",
   "featureLifetimeAccess": "Lifetime access",
   "oneTimePurchase": "One-time purchase",
-  "purchaseNow": "Purchase Now"
+  "purchaseNow": "Purchase Now",
+  "watchAdToRemoveAds": "Watch Ad to Remove Ads",
+  "adsTemporarilyHidden": "Ads temporarily hidden. Enjoy!",
+  "adNotReady": "Ad not ready. Please try again later."
 }

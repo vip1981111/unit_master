@@ -761,7 +761,7 @@ abstract class AppLocalizations {
   /// No description provided for @watchAdToRemoveAds.
   ///
   /// In en, this message translates to:
-  /// **'Watch ad to remove ads temporarily'**
+  /// **'Watch Ad to Remove Ads'**
   String get watchAdToRemoveAds;
 
   /// No description provided for @adsTemporarilyHidden.
@@ -773,7 +773,7 @@ abstract class AppLocalizations {
   /// No description provided for @adNotReady.
   ///
   /// In en, this message translates to:
-  /// **'Ad not ready. Try again later.'**
+  /// **'Ad not ready. Please try again later.'**
   String get adNotReady;
 }
 

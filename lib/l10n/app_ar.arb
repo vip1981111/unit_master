@@ -109,5 +109,8 @@
   "featureSupportDeveloper": "دعم المطور",
   "featureLifetimeAccess": "وصول مدى الحياة",
   "oneTimePurchase": "شراء لمرة واحدة",
-  "purchaseNow": "اشتري الآن"
+  "purchaseNow": "اشتري الآن",
+  "watchAdToRemoveAds": "شاهد إعلان لإزالة الإعلانات",
+  "adsTemporarilyHidden": "تم إخفاء الإعلانات مؤقتاً. استمتع!",
+  "adNotReady": "الإعلان غير جاهز. حاول مرة أخرى لاحقاً."
 }
